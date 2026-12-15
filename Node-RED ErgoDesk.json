@@ -1,0 +1,947 @@
+[
+    {
+        "id": "8c8022a3dec85a03",
+        "type": "tab",
+        "label": "Project toolkit",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "30a5e70e16fbe0d1",
+        "type": "ui_slider",
+        "z": "8c8022a3dec85a03",
+        "name": "",
+        "label": "Afstand",
+        "tooltip": "",
+        "group": "e3028f8ae07c2480",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "all",
+        "topic": "afstandslider",
+        "topicType": "msg",
+        "min": "20",
+        "max": "100",
+        "step": "5",
+        "className": "",
+        "x": 620,
+        "y": 1040,
+        "wires": [
+            [
+                "4632f2489ee613ce"
+            ]
+        ]
+    },
+    {
+        "id": "716f9740fbc22556",
+        "type": "ui_slider",
+        "z": "8c8022a3dec85a03",
+        "name": "",
+        "label": "Licht",
+        "tooltip": "",
+        "group": "e3028f8ae07c2480",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "all",
+        "topic": "Lichtslider",
+        "topicType": "msg",
+        "min": 0,
+        "max": "100",
+        "step": "1",
+        "className": "",
+        "x": 610,
+        "y": 960,
+        "wires": [
+            [
+                "51b5020974b52158"
+            ]
+        ]
+    },
+    {
+        "id": "d91c41bbf42f850d",
+        "type": "ui_gauge",
+        "z": "8c8022a3dec85a03",
+        "name": "",
+        "group": "e27f325266bb040c",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Afstand",
+        "label": "cm",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "200",
+        "colors": [
+            "#b30000",
+            "#e6e600",
+            "#3acb4a"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1040,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "79d5ce16c4a442ac",
+        "type": "ui_gauge",
+        "z": "8c8022a3dec85a03",
+        "name": "",
+        "group": "5a4b9b9b839a19f2",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Lichtsterkte",
+        "label": "lux",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#003303",
+            "#2da42f",
+            "#cbffc7"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1050,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "c90c90570efcbce8",
+        "type": "ui_text",
+        "z": "8c8022a3dec85a03",
+        "group": "fd86bbb580f4fadd",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Resterende tijd pauze",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1240,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "9d6fcb16ce527932",
+        "type": "ui_text",
+        "z": "8c8022a3dec85a03",
+        "group": "fd86bbb580f4fadd",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Pauzeduur",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1210,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "108ecbc055e1b1dc",
+        "type": "ui_text",
+        "z": "8c8022a3dec85a03",
+        "group": "e27f325266bb040c",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Gemiddelde afstand (cm)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1090,
+        "y": 820,
+        "wires": [],
+        "info": "Gemiddelde afstand van de laatste 10 metingen \r\nbij een elfde meting w er 1 verwijdert"
+    },
+    {
+        "id": "f75f2231c894b46a",
+        "type": "ui_text",
+        "z": "8c8022a3dec85a03",
+        "group": "e27f325266bb040c",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Aantal keer te dicht bij scherm",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1110,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "5c29e3b47dbf4d84",
+        "type": "ui_button",
+        "z": "8c8022a3dec85a03",
+        "name": "",
+        "group": "fd86bbb580f4fadd",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Resetknop",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "reset",
+        "payloadType": "str",
+        "topic": "resetknop",
+        "topicType": "msg",
+        "x": 550,
+        "y": 820,
+        "wires": [
+            [
+                "6cc582970b36d9eb",
+                "55ebb93571b63ccb"
+            ]
+        ]
+    },
+    {
+        "id": "9e525ba6ca5f3b4c",
+        "type": "serial in",
+        "z": "8c8022a3dec85a03",
+        "name": "Ergodesk",
+        "serial": "f02791cd0bdc0e21",
+        "x": 420,
+        "y": 260,
+        "wires": [
+            [
+                "7a9365d6feb0d8db"
+            ]
+        ]
+    },
+    {
+        "id": "5e7b0c479a75e679",
+        "type": "debug",
+        "z": "8c8022a3dec85a03",
+        "name": "debug 4",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 820,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "7a9365d6feb0d8db",
+        "type": "function",
+        "z": "8c8022a3dec85a03",
+        "name": "function 2",
+        "func": "let waarden = msg.payload.split(\",\");\n\nmsg.payload = {\n    afstand: Number(waarden[0]),\n    licht: Number(waarden[1]),\n    resterendeTijd: Number(waarden[2]),\n    pauzeDuur: Number(waarden[3]),\n    pauzeActief: Number(waarden[4]),\n    waarschuwing: waarden[5]\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 600,
+        "y": 260,
+        "wires": [
+            [
+                "5e7b0c479a75e679",
+                "87c964d0d9076982",
+                "595129aeb1153ad5",
+                "08b7ae430c0aeaf0",
+                "cae94eb7333446c0",
+                "8b8f07720ecda1fc",
+                "6cc582970b36d9eb",
+                "55ebb93571b63ccb",
+                "e9d83015f566a946",
+                "4f8ddda41cc3cb83"
+            ]
+        ]
+    },
+    {
+        "id": "87c964d0d9076982",
+        "type": "change",
+        "z": "8c8022a3dec85a03",
+        "name": "Afstand uitlezen",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.afstand",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 840,
+        "y": 420,
+        "wires": [
+            [
+                "d91c41bbf42f850d",
+                "a69ee3af0ef4ee7f"
+            ]
+        ]
+    },
+    {
+        "id": "a69ee3af0ef4ee7f",
+        "type": "debug",
+        "z": "8c8022a3dec85a03",
+        "name": "debug 5",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1040,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "760e37ed07b8b9d3",
+        "type": "debug",
+        "z": "8c8022a3dec85a03",
+        "name": "debug 6",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1040,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "595129aeb1153ad5",
+        "type": "change",
+        "z": "8c8022a3dec85a03",
+        "name": "rest pauz uitlezen",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.resterendeTijd",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 850,
+        "y": 560,
+        "wires": [
+            [
+                "9d19a93640735d5e"
+            ]
+        ]
+    },
+    {
+        "id": "08b7ae430c0aeaf0",
+        "type": "change",
+        "z": "8c8022a3dec85a03",
+        "name": "pauze uitlezen",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.pauzeDuur",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 840,
+        "y": 620,
+        "wires": [
+            [
+                "dbdeb2b071d83103"
+            ]
+        ]
+    },
+    {
+        "id": "cae94eb7333446c0",
+        "type": "change",
+        "z": "8c8022a3dec85a03",
+        "name": "pauze uitlezen",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.pauzeActief",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 840,
+        "y": 680,
+        "wires": [
+            [
+                "e196cdcbb62e0808"
+            ]
+        ]
+    },
+    {
+        "id": "e196cdcbb62e0808",
+        "type": "ui_text",
+        "z": "8c8022a3dec85a03",
+        "group": "fd86bbb580f4fadd",
+        "order": 8,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Pauzestatus",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1050,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "e2576d291596ce7d",
+        "type": "ui_button",
+        "z": "8c8022a3dec85a03",
+        "name": "",
+        "group": "fd86bbb580f4fadd",
+        "order": 9,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Pauze start/stop",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "P",
+        "payloadType": "str",
+        "topic": "pauze",
+        "topicType": "msg",
+        "x": 1060,
+        "y": 1060,
+        "wires": [
+            [
+                "9d76481b67a3a1ad"
+            ]
+        ]
+    },
+    {
+        "id": "9d76481b67a3a1ad",
+        "type": "serial out",
+        "z": "8c8022a3dec85a03",
+        "name": "",
+        "serial": "f02791cd0bdc0e21",
+        "x": 1350,
+        "y": 980,
+        "wires": []
+    },
+    {
+        "id": "9d19a93640735d5e",
+        "type": "function",
+        "z": "8c8022a3dec85a03",
+        "name": "sec naar min",
+        "func": "let seconden = msg.payload;\n\nlet minuten = Math.floor(seconden / 60);\nlet restSeconden = seconden % 60;\n\nmsg.payload = String(minuten).padStart(2, \"0\") + \":\" + String(restSeconden).padStart(2, \"0\");\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1050,
+        "y": 560,
+        "wires": [
+            [
+                "c90c90570efcbce8"
+            ]
+        ]
+    },
+    {
+        "id": "dbdeb2b071d83103",
+        "type": "function",
+        "z": "8c8022a3dec85a03",
+        "name": "sec naar min",
+        "func": "let seconden = msg.payload;\n\nlet minuten = Math.floor(seconden / 60);\nlet restSeconden = seconden % 60;\n\nmsg.payload = String(minuten).padStart(2, \"0\") + \":\" + String(restSeconden).padStart(2, \"0\");\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1050,
+        "y": 620,
+        "wires": [
+            [
+                "9d6fcb16ce527932"
+            ]
+        ]
+    },
+    {
+        "id": "4632f2489ee613ce",
+        "type": "function",
+        "z": "8c8022a3dec85a03",
+        "name": "drempel doorsturen",
+        "func": "let waarde = msg.payload;\nflow.set(\"afstandDrempel\", waarde);\nmsg.payload = \"A\" + waarde;\n\nreturn [\n    { payload: waarde },\n    { payload: msg.payload }\n];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 850,
+        "y": 1040,
+        "wires": [
+            [
+                "594d36af07b9aba0"
+            ],
+            [
+                "9d76481b67a3a1ad"
+            ]
+        ]
+    },
+    {
+        "id": "594d36af07b9aba0",
+        "type": "ui_text",
+        "z": "8c8022a3dec85a03",
+        "group": "e3028f8ae07c2480",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Huidige afstand (cm)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1080,
+        "y": 1000,
+        "wires": []
+    },
+    {
+        "id": "51b5020974b52158",
+        "type": "function",
+        "z": "8c8022a3dec85a03",
+        "name": "drempel doorsturen",
+        "func": "let waarde = msg.payload;\nlet drempel = Math.round((waarde / 100) * 16);\n\nmsg.payload = \"L\" + drempel;\n\nreturn [\n    { payload: waarde },\n    { payload: msg.payload }\n];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 850,
+        "y": 960,
+        "wires": [
+            [
+                "1ba008431308d282"
+            ],
+            [
+                "9d76481b67a3a1ad"
+            ]
+        ]
+    },
+    {
+        "id": "1ba008431308d282",
+        "type": "ui_text",
+        "z": "8c8022a3dec85a03",
+        "group": "e3028f8ae07c2480",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Huidige lichtsterkte",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1070,
+        "y": 940,
+        "wires": []
+    },
+    {
+        "id": "5ebfe43cce03d93b",
+        "type": "ui_text",
+        "z": "8c8022a3dec85a03",
+        "group": "5a4b9b9b839a19f2",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Lichtwaarschuwing",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1070,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "8b8f07720ecda1fc",
+        "type": "change",
+        "z": "8c8022a3dec85a03",
+        "name": "waarschuwing uitlezen",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.waarschuwing",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 860,
+        "y": 740,
+        "wires": [
+            [
+                "5ebfe43cce03d93b"
+            ]
+        ]
+    },
+    {
+        "id": "6cc582970b36d9eb",
+        "type": "function",
+        "z": "8c8022a3dec85a03",
+        "name": "gem afst berekenen",
+        "func": "if (msg.payload === \"reset\") {\n    context.set(\"metingen\", []);\n    msg.payload = 0;\n    return msg;\n}\nlet afstand = msg.payload.afstand;\n\nlet metingen = context.get(\"metingen\") || [];\n\nmetingen.push(afstand);\n\nif (metingen.length > 10) {\n    metingen.shift();\n}\n\ncontext.set(\"metingen\", metingen);\n\nlet totaal = 0;\n\nfor (let i = 0; i < metingen.length; i++) {\n    totaal = totaal + metingen[i];\n}\n\nmsg.payload = Math.round(totaal / metingen.length);\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 860,
+        "y": 800,
+        "wires": [
+            [
+                "108ecbc055e1b1dc",
+                "9530825b4d027199"
+            ]
+        ]
+    },
+    {
+        "id": "55ebb93571b63ccb",
+        "type": "function",
+        "z": "8c8022a3dec85a03",
+        "name": "# keer te dicht",
+        "func": "if (msg.payload === \"reset\") {\n    context.set(\"aantal\", 0);\n    context.set(\"vorigeStatus\", false);\n    msg.payload = 0;\n    return msg;\n}\nlet afstand = msg.payload.afstand;\nlet drempel = flow.get(\"afstandDrempel\") || 50;\n\nlet aantal = context.get(\"aantal\") || 0;\nlet vorigeStatus = context.get(\"vorigeStatus\") || false;\n\nif (afstand > 0 && afstand < drempel && vorigeStatus == false) {\n    aantal++;\n    vorigeStatus = true;\n}\n\nif (afstand >= drempel) {\n    vorigeStatus = false;\n}\n\ncontext.set(\"aantal\", aantal);\ncontext.set(\"vorigeStatus\", vorigeStatus);\n\nmsg.payload = aantal;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 840,
+        "y": 860,
+        "wires": [
+            [
+                "f75f2231c894b46a"
+            ]
+        ]
+    },
+    {
+        "id": "fdd0c8065a64d606",
+        "type": "ui_template",
+        "z": "8c8022a3dec85a03",
+        "group": "3826cb7d97292d29",
+        "name": "Opmaak ErgoDesk",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "format": "<div class=\"ergodesk\">\n    <h2>ErgoDesk</h2>\n    <p class=\"ondertitel\">Jouw persoonlijke ergonomische bureau-assistent</p>\n    <div class=\"detail\"></div>\n    <p>Hou je werkplek in de gaten en vergeet niet regelmatig pauze te nemen!</p>\n</div>\n\n<style>\n    .ergodesk {\n        background-color: #C4C3A5;\n        padding: 20px;\n        border-radius: 12px;\n        text-align: center;\n        font-family: Arial, sans-serif;\n        color: #34392B;\n    }\n\n    .ergodesk h2,\n    .ergodesk p {\n        color: #34392B !important;\n        background: transparent !important;\n    }\n\n    .ergodesk h2 {\n        margin-bottom: 10px;\n    }\n\n    .ergodesk p {\n        font-size: 14px;\n    }\n\n    .ergodesk .ondertitel {\n        font-weight: bold;\n    }\n\n    .ergodesk .detail {\n        background-color: #8F9670;\n        height: 5px;\n        width: 60px;\n        margin: 15px auto;\n        border-radius: 5px;\n    }\n</style>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 450,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e9d83015f566a946",
+        "type": "function",
+        "z": "8c8022a3dec85a03",
+        "name": "Licht uitlezen",
+        "func": "let licht = Number(msg.payload.licht);\n\nmsg.payload = Math.round((licht / 16) * 100);\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 830,
+        "y": 500,
+        "wires": [
+            [
+                "79d5ce16c4a442ac",
+                "760e37ed07b8b9d3"
+            ]
+        ]
+    },
+    {
+        "id": "9530825b4d027199",
+        "type": "ui_chart",
+        "z": "8c8022a3dec85a03",
+        "name": "",
+        "group": "e27f325266bb040c",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "label": "Geschiedenis",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "200",
+        "removeOlder": "1",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#086809",
+            "#aec7e8",
+            "#ff7f0e",
+            "#5e6948",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1060,
+        "y": 780,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a26bfe07540c3d77",
+        "type": "ui_text",
+        "z": "8c8022a3dec85a03",
+        "group": "5a4b9b9b839a19f2",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Ruwe lichtwaarde",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1070,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "4f8ddda41cc3cb83",
+        "type": "change",
+        "z": "8c8022a3dec85a03",
+        "name": "Ruwe waarde uitlezen",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.licht",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 860,
+        "y": 340,
+        "wires": [
+            [
+                "a26bfe07540c3d77"
+            ]
+        ]
+    },
+    {
+        "id": "e3028f8ae07c2480",
+        "type": "ui_group",
+        "name": "Sensorinstellingen",
+        "tab": "af6b5cc2813c2844",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "e27f325266bb040c",
+        "type": "ui_group",
+        "name": "Afstand",
+        "tab": "973a9c73949aa302",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "5a4b9b9b839a19f2",
+        "type": "ui_group",
+        "name": "Licht",
+        "tab": "973a9c73949aa302",
+        "order": 3,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "fd86bbb580f4fadd",
+        "type": "ui_group",
+        "name": "Pauze",
+        "tab": "973a9c73949aa302",
+        "order": 4,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "f02791cd0bdc0e21",
+        "type": "serial-port",
+        "name": "",
+        "serialport": "COM5",
+        "serialbaud": "9600",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "3826cb7d97292d29",
+        "type": "ui_group",
+        "name": "Introductie",
+        "tab": "973a9c73949aa302",
+        "order": 1,
+        "disp": true,
+        "width": "20",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "af6b5cc2813c2844",
+        "type": "ui_tab",
+        "name": "Instellingen",
+        "icon": "dashboard",
+        "order": 4,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "973a9c73949aa302",
+        "type": "ui_tab",
+        "name": "Live statistics",
+        "icon": "dashboard",
+        "order": 3,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "8c21fb3c6418a432",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6",
+            "node-red-node-serialport": "2.0.3"
+        }
+    }
+]
